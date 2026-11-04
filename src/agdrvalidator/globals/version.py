@@ -1,10 +1,10 @@
 '''
 This file provides the version of the package, in the format:
-    major.minor.spreadsheetVersion.agdrDictionaryVersion
+    major.minor.patch.spreadsheetVersion.agdrDictionaryVersion
 '''
 
 def version(spreadsheet=None):
     if not spreadsheet:
         spreadsheet = "unknown"
-    nesi_version = f"1.6.{spreadsheet}.2025_09_01"
+    nesi_version = f"1.6.2.{spreadsheet}.2026_08_25"
     return nesi_version
