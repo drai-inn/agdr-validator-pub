@@ -281,6 +281,11 @@ class Gen3(Node):
         
         for property in nested_properties:
             prop = None
+            # Reset per property. Without this, a property that matches none of
+            # the cases below (e.g. a to_one/to_many link) re-added whatever `p`
+            # held from an earlier iteration, so parsing depended on key order
+            # in the dictionary JSON.
+            p = None
             if len(nested_properties[property]) == 1:
                 logger.debug("........only one property: " + property)
                 prop = list(nested_properties[property].keys())[0]
@@ -322,7 +327,11 @@ class Gen3(Node):
                 elif "oneOf" in nested_properties[property][prop]:
                     p = Property.Gen3(property, value=nested_properties[property][prop], required=required, type={"oneOf" : nested_properties[property][prop]["oneOf"]}, pattern=pat)
                     logger.debug(f"\t\t\t:_______CASE 5________")
-            
+
+            if p is None:
+                logger.debug(f"\t\t\t:skipping property with no type: {property}")
+                continue
+
             # create property object
             self.add_property(p)
 

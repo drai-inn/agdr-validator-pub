@@ -27,7 +27,7 @@ permissions:
 
 env:
   APP_NAME: agdrvalidator1_6
-  DICTIONARY: gen3.nesi_2025_09_01.json
+  DICTIONARY: gen3.nesi_2026_08_25.json
 
 jobs:
   build-windows:

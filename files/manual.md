@@ -81,7 +81,7 @@ e.g. MYEXPERIMENT0001, MYEXPERIMENT0003,MYEXPERIMENT0004
 # How to read the outputs
 
 
-The first feedback displayed on the terminal will be the version of the validator in the format MAJOR.MINOR.SPREADSHEET.DICTIONARY. If you encounter any issues with the validator, please report this version number.
+The first feedback displayed on the terminal will be the version of the validator in the format MAJOR.MINOR.PATCH.SPREADSHEET.DICTIONARY (e.g. 1.6.2.2025_03_20.2026_08_25). If you encounter any issues with the validator, please report this version number.
 
 If the AGDR Validator successfully decodes the entered spreadsheet, a text file will be generated containing any issues found. The filename will be in the format AGDR99999\_validation\_report\_YYYY-MM-DD.txt, where YYYY-MM-DD represents the date the output was created.
 
@@ -158,7 +158,7 @@ If you open the template filled in or any of the tsv files created by the valida
 
 `cd src/agdrvalidator`
 
-`pyinstaller --onefile --add-data=data/dictionaries/gen3.nesi_2025_01_24.json:agdrvalidator/data/dictionaries --name agdrvalidatorx_y __main__.py`
+`pyinstaller --onefile --add-data=data/dictionaries/gen3.nesi_2026_08_25.json:agdrvalidator/data/dictionaries --name agdrvalidatorx_y __main__.py`
 
 with *x.y* corresponding to the main version of the validator in the version file
 
