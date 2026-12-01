@@ -9,11 +9,7 @@ they are added.
 ### Clone repository
 
 ```
-# ssh
-git clone git@git.hpcf.nesi.org.nz:gen3/validator.git
-
-# https
-git clone https://git.hpcf.nesi.org.nz/gen3/validator.git
+git clone https://github.com/drai-inn/agdr-validator-pub.git
 ```
 
 ### (recommended) Create virtual environment
