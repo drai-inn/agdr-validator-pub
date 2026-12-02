@@ -4,17 +4,41 @@ The first version has limited functionality.
 Please check `README.md` for information on new features as 
 they are added.
 
-**WARNING**: A minimum version of Python 3.7 is assumed.
+### Requirements
+ 
+- **Python 3.10, 3.11 or 3.12.** The pinned dependencies (`numpy==2.1.1`, `pandas==2.2.2`) do not install on Python 3.9 or earlier, and `pandas==2.2.2` has no pre-built packages for Python 3.13 or newer.
+- `git`
+Check your version with:
+ 
+```
+python3 --version
+```
 
 ### Clone repository
 
+Using SSH (requires an SSH key added to your GitHub account):
+ 
+```
+git clone git@github.com:drai-inn/agdr-validator-pub.git
+```
+ 
+Or using HTTPS:
+ 
 ```
 git clone https://github.com/drai-inn/agdr-validator-pub.git
+```
+ 
+Then move into the cloned folder. All of the following commands must be run from here:
+ 
+```
+cd agdr-validator-pub
 ```
 
 ### (recommended) Create virtual environment
 
 `python3 -m venv venv`
+
+If you have several Python versions installed, name the version explicitly, e.g. `python3.12 -m venv venv`.
 
 ### (recommended) Activate virtual environment
 
@@ -29,14 +53,18 @@ Note: to deactivate the env, just type `source deactivate`
 
 `pip install -e .`
 
+This installs the validator and its dependencies in *editable* mode: the code stays in this folder and any changes (e.g. after a `git pull`) are picked up without reinstalling. It also makes the `agdrvalidator` command available while the virtual environment is active.
+
 ### Run validator on input spreadsheet
-To run with the example spreadsheet  
+To run with the example spreadsheet included in the repository:
 `agdrvalidator -s files/agdrexample_2025_03_20.xlsx -v -p 00001 -t`
 
 
-example1: 
-
-`agdrvalidator -s test/data/AGDR_Metadata_Venenivibrio.xlsx -v -p 99999`
+Example 1 (validation only):
+ 
+```
+agdrvalidator -s path/to/your_spreadsheet.xlsx -v -p 99999
+```
 
 - the `-v` option is required in order to perform validation, or else validation is skipped
   - using `-vv` will increase **validation** verbosity. By default, only errors are displayed. `-vv` will also display warnings and informational messages, for instance if optional links between nodes are not set.
@@ -46,11 +74,14 @@ example1:
 - flags may be specified in any order
 - the version of the validator in the format MAJOR.MINOR.SPREADSHEET.DICTIONARY will always be displayed. Any issue with the validator, please report the version number. If `--version` is specified, the validator will display the version number and exit.
 
-example2: 
-`agdrvalidator -t -p 00051 -s test/data/AGDR_Metadata_Venenivibrio.xlsx -v`
+Example 2 (validation and TSV generation):
+ 
+```
+agdrvalidator -t -p 00051 -s path/to/your_spreadsheet.xlsx -v
+```
+ 
 - as well as being validated, TSV files will be created for the program NZ and project 00051
-`agdrvalidator -t -p 00051 -s test/data/AGDR_Metadata_Venenivibrio.xlsx -v`
-- as well as being validated, TSV files will be created for the program NZ and project 00051
+```
 
 ```
 $ agdrvalidator --help
@@ -163,7 +194,7 @@ level, which will help developers to diagnose the issue.
 The AGDR validator is dependent on 2 major components
 - AGDR dictionary	
   - the validator is tuned to a particular version of the dictionary (e.g. field soft values). 
-- the NeSI ingest spreadsheet template	
+- the ingest spreadsheet template	
   - the researchers need to make a copy of the template and fill ONLY the your inputs rows (and any rows below with more data). 
   The following items MUST not be modified for the validator to work
   - the ingest spreadsheet needs a version number 
@@ -178,4 +209,63 @@ The AGDR validator is dependent on 2 major components
         The table is finished by an empty row.  
         Note: another table may be started just below, it is important to keep the rows intact in case of deletion of cells.  
   - If a mandatory field that accepts string values does not yet have a value, please use the keyword 'unknown' as a placeholder.
+
+---
  
+## Tips and tricks
+ 
+### Installing a suitable Python version
+ 
+- **macOS:** install with [Homebrew](https://brew.sh) (`brew install python@3.12`) or download the installer from [python.org](https://www.python.org/downloads/).
+- **Windows:** download the installer from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"** during setup. On Windows the command is usually `python` or `py` rather than `python3`.
+- **Linux (Ubuntu/Debian):** `sudo apt install python3 python3-venv python3-pip`. Check that your distribution's version is 3.10–3.12; if not, use a newer distribution release or a tool such as `pyenv`.
+### A virtual environment is tied to the Python that created it
+ 
+Installing a newer Python does **not** upgrade an existing `venv`. If you created the venv with the wrong version, delete it and create a new one:
+ 
+```
+deactivate
+rm -rf venv
+python3.12 -m venv venv
+source venv/bin/activate
+python --version   # should now show 3.12.x
+pip install --upgrade pip
+pip install -e .
+```
+ 
+### Common installation errors
+ 
+| Error | Cause | Fix |
+|---|---|---|
+| `ERROR: Directory '.' is not installable. Neither 'setup.py' nor 'pyproject.toml' found.` | You are not inside the cloned repository folder. | `cd agdr-validator-pub`, then check that `ls` shows `setup.py`. |
+| `ERROR: Could not find a version that satisfies the requirement numpy==2.1.1` (often after a list of versions that "Require-Python >=3.10") | Your venv is using Python 3.9 or older. | Install Python 3.10–3.12 and rebuild the venv (see above). |
+| `agdrvalidator: command not found` | The virtual environment is not activated, or the install did not finish. | Run `source venv/bin/activate` (you should see `(venv)` in your prompt), then retry. |
+| `Permission denied (publickey)` when cloning with SSH | No SSH key is set up for your GitHub account. | Add a key to GitHub (test with `ssh -T git@github.com`), or clone with the HTTPS URL instead. |
+ 
+### Every new terminal session
+ 
+Activate the virtual environment before running the validator:
+ 
+```
+cd agdr-validator-pub
+source venv/bin/activate
+```
+ 
+### Updating to the latest version
+ 
+```
+cd agdr-validator-pub
+git pull
+pip install -e .
+```
+ 
+Because the module is installed in editable mode, code changes take effect after `git pull`. Re-running `pip install -e .` makes sure any new or changed dependencies are installed too.
+ 
+### Working with your spreadsheet
+ 
+- You can run the validator on a spreadsheet anywhere on your computer by giving its full path, e.g. `-s ~/Documents/my_metadata.xlsx`.
+- Use `-o` while iterating on fixes so the report prints straight to the terminal instead of a file.
+- Use `-vv` to see warnings as well as errors before your final submission.
+- TSV files are generated even when validation fails, so always check the report is error-free before using them.
+- Always start from a fresh copy of the template and never delete or rearrange the header rows of a table.
+
